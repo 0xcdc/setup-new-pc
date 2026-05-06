@@ -18,4 +18,4 @@ github_project rfb2-server rfb2-client-app
 echo '
 source $HOME/.bashrc
 ' | xclip -sel clip
-echo please past and run the buffer to reload bashrc
+echo please paste and run the buffer to reload bashrc
