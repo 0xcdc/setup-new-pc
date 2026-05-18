@@ -64,3 +64,5 @@ hi PreProc guifg=Blue
 hi Type guifg=Green
 hi Underlined guifg=Blue
 hi Todo guifg=Black
+
+autocmd BufWritePre *.sh,*.py,*.js,*.json,*.html,*.css :%s/\s\+$//e
