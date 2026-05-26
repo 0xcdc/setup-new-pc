@@ -66,3 +66,6 @@ hi Underlined guifg=Blue
 hi Todo guifg=Black
 
 autocmd BufWritePre *.sh,*.py,*.js,*.json,*.html,*.css :%s/\s\+$//e
+
+" Map Ctrl+Shift+C in visual mode to copy directly to Wayland
+vnoremap <C-S-C> :w !wl-copy<CR><CR>
