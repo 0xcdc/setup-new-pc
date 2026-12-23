@@ -69,3 +69,39 @@ autocmd BufWritePre *.sh,*.py,*.js,*.json,*.html,*.css :%s/\s\+$//e
 
 " Map Ctrl+Shift+C in visual mode to copy directly to Wayland
 vnoremap <C-S-C> :w !wl-copy<CR><CR>
+
+"Number tabs
+function! NumberedTabLine()
+  let s = ''
+  let current = tabpagenr()
+  for i in range(1, tabpagenr('$'))
+    let s .= (i == current ? '%#TabLineSel#' : '%#TabLine#')
+    let s .= '%' . i . 'T'
+
+    let buflist = tabpagebuflist(i)
+    let winnr = tabpagewinnr(i)
+    let bufnr = get(buflist, winnr - 1, -1)
+    let name = bufnr > 0 ? fnamemodify(bufname(bufnr), ':t') : ''
+    if name ==# ''
+      let name = '[No Name]'
+    endif
+
+    let wincount = len(buflist)
+    let splits = wincount > 1 ? '[' . wincount . ']' : ''
+
+    let modified = 0
+    for b in buflist
+      if getbufvar(b, '&modified')
+        let modified = 1
+        break
+      endif
+    endfor
+    let mod = modified ? ' +' : ''
+
+    let s .= ' ' . i . ': ' . name . splits . mod . ' '
+  endfor
+  return s . '%#TabLineFill#%T'
+endfunction
+
+set showtabline=1
+set tabline=%!NumberedTabLine()
