@@ -21,6 +21,12 @@ appendFileIfNotExists() {
   grep -qxF -- "$LINE" "$FILE" || echo "$LINE" >> "$FILE"
 }
 
+setupDevEnv() {
+  cp .tmux.conf $HOME/.tmux_conf
+  tmux source $HOME/.tmux_conf
+  cp dev-env.sh $HOME/dev-env.sh
+}
+
 setupGit() {
   if [ ! -f $HOME/.gitconfig ]; then
     echo configuring git
