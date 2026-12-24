@@ -28,6 +28,7 @@ setupGit() {
     git config --global user.name "Charlie Carson"
     git config --global core.editor "vim"
     git config --global push.default simple
+    git config --global init.defaultBranch main
     git config pull.rebase true
 else
     echo git already configured
