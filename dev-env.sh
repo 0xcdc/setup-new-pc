@@ -12,11 +12,11 @@ fi
 
 # Window 0: vite
 tmux new-session -d -s "$SESSION" -n "vite" -c "$UI_DIR"
-tmux send-keys -t "$SESSION:vite" "npm run dev" C-m
+tmux send-keys -t "$SESSION:vite" "npm run start" C-m
 
 # Window 1: node
 tmux new-window -t "$SESSION" -n "node" -c "$NODE_DIR"
-tmux send-keys -t "$SESSION:node" "npm run start" C-m
+tmux send-keys -t "$SESSION:node" "npm run debug-start" C-m
 
 # Window 2: cmd (idle shell ready for ad-hoc commands)
 tmux new-window -t "$SESSION" -n "cmd" -c "$NODE_DIR"
